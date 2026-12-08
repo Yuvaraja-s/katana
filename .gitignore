@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.DS_Store
+.vite
+
+# Raw source clips; only the encoded files in public/videos are used
+footage

@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/*
+ * Japanese glyphs of Shippori Mincho B1, subset to the characters the film uses
+ * (about 15 KB instead of 1.9 MB). Regenerated before every build by
+ * scripts/subset-fonts.mjs; run `npm run fonts` after adding Japanese text.
+ */
+@font-face {
+  font-family: "Shippori Mincho B1";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("./assets/fonts/shippori-ja-400.woff2") format("woff2");
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "Shippori Mincho B1";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("./assets/fonts/shippori-ja-600.woff2") format("woff2");
+  unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@theme {
+  --color-void: #000000;
+  --color-sumi: #0c0c0b;
+  --color-bone: #e8e4dc;
+  --color-ash: #8a867e;
+  --color-enji: #9d2933;
+  --color-enji-deep: #4a1418;
+
+  --font-mincho: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-grotesk: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-blade: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  --gutter: clamp(20px, 4.4vw, 72px);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--color-void);
+    color: var(--color-bone);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-mincho);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    overflow-x: clip;
+  }
+
+  html.is-locked {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--color-enji);
+    color: var(--color-bone);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-bone);
+    outline-offset: 4px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Small technical labels: condensed Archivo, tracked uppercase. */
+  .label {
+    font-family: var(--font-grotesk);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    font-stretch: 80%;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  /* Interface text: sentence case, slightly condensed. */
+  .ui {
+    font-family: var(--font-grotesk);
+    font-size: 0.8125rem;
+    font-weight: 380;
+    font-stretch: 88%;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+
+  .timecode {
+    font-family: var(--font-grotesk);
+    font-size: 0.75rem;
+    font-weight: 450;
+    font-stretch: 72%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+  }
+
+  .tategaki {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Hanko-style seal: the only solid red on the page besides the cut. */
+  .seal {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 3px;
+    background: var(--color-enji);
+    box-shadow: inset 0 0 0 1px rgb(232 228 220 / 0.18);
+    color: var(--color-bone);
+    font-family: var(--font-mincho);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .split-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  /* Clip box padded so macrons and descenders are never cut off. */
+  .split-word--mask {
+    overflow: hidden;
+    padding: 0.16em 0.05em;
+    margin: -0.16em -0.05em;
+    vertical-align: top;
+  }
+
+  .split-char {
+    display: inline-block;
+  }
+
+  .scrim-bottom {
+    background: linear-gradient(to top, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.38) 32%, transparent 58%);
+  }
+
+  .scrim-top {
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent 24%);
+  }
+
+  .scrim-left {
+    background: linear-gradient(to right, rgb(0 0 0 / 0.55), transparent 55%);
+  }
+
+  /* Navigation */
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    color: rgb(232 228 220 / 0.7);
+    transition: color 0.4s ease, letter-spacing 0.6s var(--ease-blade);
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s var(--ease-blade);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link[data-active] {
+    color: var(--color-bone);
+  }
+
+  .nav-link:hover {
+    letter-spacing: 0.06em;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[data-active]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .nav-link__kanji {
+    font-family: var(--font-mincho);
+    font-size: 0.75rem;
+    color: var(--color-ash);
+    transition: color 0.4s ease, transform 0.6s var(--ease-blade);
+  }
+
+  .nav-link:hover .nav-link__kanji,
+  .nav-link[data-active] .nav-link__kanji {
+    color: var(--color-enji);
+    transform: translateY(-2px);
+  }
+
+  /* Annotations */
+  .anno-svg line,
+  .anno-svg polyline {
+    fill: none;
+    stroke: rgb(232 228 220 / 0.72);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .anno-dot {
+    fill: var(--color-bone);
+  }
+
+  .anno-ring {
+    fill: none;
+    stroke: rgb(232 228 220 / 0.55);
+    stroke-width: 1;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: anno-ring 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+
+  .anno-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+    will-change: transform, clip-path;
+    text-shadow: 0 0 18px rgb(0 0 0 / 0.8);
+  }
+
+  /* Phones: let the description wrap so a label fits beside its point. */
+  @media (width < 48rem) {
+    .anno-label {
+      white-space: normal;
+      text-wrap: balance;
+      width: max-content;
+      max-width: 36vw;
+    }
+  }
+
+  .anno-detail {
+    display: block;
+    margin-top: 0.4rem;
+    font-family: var(--font-mincho);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    color: rgb(232 228 220 / 0.7);
+  }
+
+  .anno-detail__kanji {
+    margin-right: 0.5em;
+    color: var(--color-bone);
+  }
+
+  /* Transport */
+  .transport[data-buffering] .transport__buffering {
+    opacity: 1;
+  }
+
+  .scroll-hint-line {
+    animation: scroll-hint 2.4s var(--ease-blade) infinite;
+  }
+
+  /* Lens */
+  .lens-vignette {
+    background: radial-gradient(ellipse 78% 72% at 50% 48%, transparent 52%, rgb(0 0 0 / 0.5) 84%, rgb(0 0 0 / 0.86) 100%);
+  }
+
+  .lens-grain {
+    opacity: 0.28;
+    background-repeat: repeat;
+    animation: grain 0.9s steps(6) infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-6%, 4%); }
+  33% { transform: translate(4%, -8%); }
+  50% { transform: translate(-9%, 2%); }
+  67% { transform: translate(7%, 6%); }
+  83% { transform: translate(-3%, -5%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes anno-ring {
+  from { transform: scale(0.5); opacity: 0.9; }
+  to { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes scroll-hint {
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lens-grain,
+  .anno-ring,
+  .scroll-hint-line {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
